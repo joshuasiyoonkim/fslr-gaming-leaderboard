@@ -58,6 +58,7 @@
   .arrears .clock{display:block;margin-top:8px;font-family:Consolas,monospace;font-size:12px;color:var(--gold);letter-spacing:.5px}
 
   /* section titles */
+  .wrap > .sect:first-child{margin-top:24px}
   .sect{margin:36px 0 14px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px}
   .sect h2{font-size:17px;text-transform:uppercase;letter-spacing:1.2px}
   .sect .meta{font-size:12px;color:var(--muted)}
@@ -160,10 +161,37 @@
   footer{margin:48px 0 0;border-top:1px solid var(--border);padding:22px 0 34px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.8}
 
   @media(max-width:640px){
-    .row-head,.row{grid-template-columns:40px 32px 1fr 76px 28px;padding:0 10px}
+    .wrap{padding:0 12px}
+    header{padding:16px 0 14px}
+    .org{gap:12px;flex-wrap:nowrap}
+    .crest{width:42px;height:42px;font-size:14px;border-radius:6px}
+    h1{font-size:19px;line-height:1.2}
+    .sub{font-size:12px;line-height:1.35}
+    .sanction{margin-top:8px;font-size:10px;letter-spacing:1px}
+    .topbar{padding:7px 0;font-size:11px}
+    .sect h2{font-size:15px}
+    .hint{font-size:12px;padding:3px 10px}
+    /* rank | move | player | CS2 | rating | chevron */
+    .row-head,.row{grid-template-columns:30px 28px 1fr 68px 56px 22px;padding:0 8px}
+    .row-head{font-size:9.5px;letter-spacing:.4px}
+    .hintwrap .note{border-left:0;padding-left:0}
+    .row{height:70px}
     .statcol.hidem{display:none}
-    .rank{font-size:20px}.fogsr{font-size:19px}
+    .statcol.cs2{font-size:10.5px;line-height:1.25}
+    .statcol.cs2 b{font-size:13px}
+    .pl{gap:8px}
+    .ava{width:34px;height:34px;font-size:12px}
+    .nick{font-size:15px}
+    .real{font-size:11px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .rank{font-size:18px}.fogsr{font-size:18px}
+    .fogsr small{font-size:9px;letter-spacing:.5px}
     .chev{width:22px;height:22px}
+    .detail{padding:14px 12px}
+    .dgrid{grid-template-columns:1fr 1fr;gap:8px}
+    .stat{padding:8px 9px}
+    .stat .v{font-size:15px}
+    .arrears{flex-direction:column;gap:4px;padding:12px 14px}
+    .method{padding:16px 14px}
     .lhead{display:none}
     .lrow{grid-template-columns:1fr 62px;gap:8px 10px}
     .lrow .lwho{grid-column:1/-1}
@@ -220,18 +248,6 @@
 
 <div class="wrap">
 
-  <div class="arrears">
-    <b>Forfeit Pending</b>
-    <div>One (1) 24-hour stream is owed by <b>Ludwig</b>, and by Ludwig alone, for failing to reach the agreed CS2 rating target of 16,000, due <b>on or before December 31, 2026</b>. <b>Fuslie has been released.</b> She reached 16,000 on December 2, on the sixth day of a week-long CS2 LAN, and her obligation is discharged in full &mdash; the second forfeit on this board retired by performance. <b>Rae was released on November 5. Squeex never owed.</b> The obligation attached to three players; two have now walked out from under it, and the one who remains is the one who spent one hundred consecutive hours in a warehouse trying to. He is <b>not delinquent</b> &mdash; the deadline has not passed and no penalty applies. He has said, repeatedly, that 16,000 is not his goal but his floor, and that he will grind Counter-Strike for the rest of the year to get well past it. <b>The floor is currently 3,427 points above him.</b>
-      <span class="clock" id="clock">DEADLINE 2026-12-31 &nbsp;&bull;&nbsp; <span id="dleft">CALCULATING&hellip;</span> &nbsp;&bull;&nbsp; 1 NAME REMAINING &nbsp;&bull;&nbsp; 0 OF 24 HOURS SERVED</span></div>
-  </div>
-
-  <div class="arrears">
-    <b>Side Wager</b>
-    <div>Filed November 2026 between <b>Ludwig and Fuslie</b> only. Whoever finishes <b>higher on this board on December 31, 2026</b> receives <b>1,000 gifted subs</b> from the other. Both parties entered it expecting to miss 16,000; one of them has since stopped missing. As of this revision Fuslie is <b>#1</b> and leads Ludwig by <b>1.56</b>. Ludwig has named this wager as his focus for the rest of the year and vowed to finish above her. The committee notes that the wager settles on <b>this board</b>, not on the Premier ladder; that reaching 16,000, his stated floor, would be worth to him roughly 0.14 of the 1.57 he needs; and that her December award runs through the settlement date. <b>Rae and Squeex are not parties.</b>
-      <span class="clock">SETTLES 2026-12-31 &nbsp;&bull;&nbsp; STAKE 1,000 GIFTED SUBS &nbsp;&bull;&nbsp; CURRENTLY HIGHER: FUSLIE (#1) &nbsp;&bull;&nbsp; CURRENTLY OWED BY: LUDWIG (#4) &nbsp;&bull;&nbsp; GAP 1.56</span></div>
-  </div>
-
   <div class="sect">
     <h2>World Ranking &mdash; December 2, 2026</h2>
     <span class="hintwrap">
@@ -243,7 +259,7 @@
   <div class="board">
     <div class="row-head">
       <span>Rank</span><span>+/-</span><span>Player</span>
-      <span class="statcol hidem" style="text-align:center">CS2 Premier</span>
+      <span class="statcol cs2" style="text-align:center">CS2 Premier</span>
       <span class="statcol hidem" style="text-align:center">Valorant</span>
       <span style="text-align:right">FOGSR&trade;</span>
       <span></span>
@@ -257,7 +273,7 @@
         <div class="ava" style="background:linear-gradient(135deg,#f2a3c4,#c75d8f)">FU</div>
         <div><div class="nick">Fuslie</div><div class="real">Player of the Month &bull; December</div></div>
       </div>
-      <div class="statcol hidem"><b>16,369</b>&#9650;9,569</div>
+      <div class="statcol cs2"><b>16,369</b>&#9650;9,569</div>
       <div class="statcol hidem"><b>Bronze 3</b>unchanged</div>
       <div class="fogsr">1.50<small>rating</small></div>
       <span class="chev" aria-hidden="true"></span>
@@ -287,7 +303,7 @@
         <div class="ava" style="background:linear-gradient(135deg,#f0b132,#e8893a)">SQ</div>
         <div><div class="nick">Squeex</div><div class="real">The Benchmark</div></div>
       </div>
-      <div class="statcol hidem"><b>25,000+</b>FACEIT 10</div>
+      <div class="statcol cs2"><b>25,000+</b>FACEIT 10</div>
       <div class="statcol hidem"><b>EXEMPT</b>see ruling</div>
       <div class="fogsr">1.47<small>rating</small></div>
       <span class="chev" aria-hidden="true"></span>
@@ -312,7 +328,7 @@
         <div class="ava" style="background:linear-gradient(135deg,#b08df0,#6e4bc9)">RA</div>
         <div><div class="nick">Rae</div><div class="real">Target Met &bull; Discharged</div></div>
       </div>
-      <div class="statcol hidem"><b>16,000</b>&#9650;10,300</div>
+      <div class="statcol cs2"><b>16,000</b>&#9650;10,300</div>
       <div class="statcol hidem"><b>Plat 3</b>penalty eased</div>
       <div class="fogsr">1.31<small>rating</small></div>
       <span class="chev" aria-hidden="true"></span>
@@ -340,7 +356,7 @@
         <div class="ava" style="background:linear-gradient(135deg,#7ec8f5,#3a86c8)">LU</div>
         <div><div class="nick">Ludwig</div><div class="real">Last Name on the Schedule</div></div>
       </div>
-      <div class="statcol hidem"><b>12,573</b>floor: 16,000</div>
+      <div class="statcol cs2"><b>12,573</b>floor: 16,000</div>
       <div class="statcol hidem"><b>Platinum*</b>carried</div>
       <div class="fogsr">&ndash;0.06<small>rating</small></div>
       <span class="chev" aria-hidden="true"></span>
@@ -358,6 +374,18 @@
       <div class="resume"><b>Committee assessment:</b> Ludwig is now the only player on this board who owes anything. The obligation attached to three players; Rae discharged hers on November 5 and Fuslie hers on December 2, and he remains, 3,427 points from the target he spent one hundred hours in a warehouse not reaching.<br><br>He responded by going live within the hour under the title <i>lets talk about the fuslie situation</i> and alleging, at length and with evident feeling, that she had been carried; that she had paid players or the company over two 5v4 matches; that she had paid off her squad and others in her rating band; that she was richer than Adin Ross and a billionaire; that she had taken the idea from his own marathon; and that she had been spared stream snipers by too small an audience. He questioned Rae's climb as well, and stated that he, by contrast, plays honest. During the same broadcast Fuslie herself briefly appeared on his stream, by means the committee has not established and declines to speculate about.<br><br>The committee has applied the <b>Decorum Clause, §13</b>, which covers statements regarding an opponent, for a flat &ndash;0.08. That takes him from 0.02 to <b>&ndash;0.06</b>. The FOGSR has no floor and has never needed one; it has now produced its first negative number, and the committee records this without satisfaction and without hesitation. As on the previous occasion the clause was applied to him, the committee would accept a clarification that the remarks were a character, and as on the previous occasion it would restore nothing.<br><br>He has announced that he will grind Counter-Strike for the rest of the year and finish above Fuslie, and has named the side wager as his focus. He has also been at pains to say, more than once, that <b>16,000 is not his goal but his floor</b>. The committee accepts the distinction and records it, and observes that the floor is currently 3,427 points above him, which makes it, for now, a ceiling he intends to stand on. It sets out the terms. Reaching his floor discharges the forfeit and earns roughly 0.14. Finishing above Fuslie on December 31 requires 1.57, against a December award of hers that runs through the settlement date. He has twenty-nine days, a charity commitment of his own to complete before the year ends, and a marriage. The Endurance Award still pays on outcome, not on hours, and not on announcements.<br><br>His file otherwise carries forward unchanged: The Yard, the Riot remarks, the Jynxzi bracket, the wedding.</div>
       <span class="flag bad">STATUS: &ndash;0.06 &mdash; FIRST NEGATIVE RATING &mdash; LAST NAME OWING</span>
     </div>
+  </div>
+
+  <div class="arrears">
+    <b>Forfeit Pending</b>
+    <div>One (1) 24-hour stream is owed by <b>Ludwig</b>, and by Ludwig alone, for failing to reach the agreed CS2 rating target of 16,000, due <b>on or before December 31, 2026</b>. <b>Fuslie has been released.</b> She reached 16,000 on December 2, on the sixth day of a week-long CS2 LAN, and her obligation is discharged in full &mdash; the second forfeit on this board retired by performance. <b>Rae was released on November 5. Squeex never owed.</b> The obligation attached to three players; two have now walked out from under it, and the one who remains is the one who spent one hundred consecutive hours in a warehouse trying to. He is <b>not delinquent</b> &mdash; the deadline has not passed and no penalty applies. He has said, repeatedly, that 16,000 is not his goal but his floor, and that he will grind Counter-Strike for the rest of the year to get well past it. <b>The floor is currently 3,427 points above him.</b>
+      <span class="clock" id="clock">DEADLINE 2026-12-31 &nbsp;&bull;&nbsp; <span id="dleft">CALCULATING&hellip;</span> &nbsp;&bull;&nbsp; 1 NAME REMAINING &nbsp;&bull;&nbsp; 0 OF 24 HOURS SERVED</span></div>
+  </div>
+
+  <div class="arrears">
+    <b>Side Wager</b>
+    <div>Filed November 2026 between <b>Ludwig and Fuslie</b> only. Whoever finishes <b>higher on this board on December 31, 2026</b> receives <b>1,000 gifted subs</b> from the other. Both parties entered it expecting to miss 16,000; one of them has since stopped missing. As of this revision Fuslie is <b>#1</b> and leads Ludwig by <b>1.56</b>. Ludwig has named this wager as his focus for the rest of the year and vowed to finish above her. The committee notes that the wager settles on <b>this board</b>, not on the Premier ladder; that reaching 16,000, his stated floor, would be worth to him roughly 0.14 of the 1.57 he needs; and that her December award runs through the settlement date. <b>Rae and Squeex are not parties.</b>
+      <span class="clock">SETTLES 2026-12-31 &nbsp;&bull;&nbsp; STAKE 1,000 GIFTED SUBS &nbsp;&bull;&nbsp; CURRENTLY HIGHER: FUSLIE (#1) &nbsp;&bull;&nbsp; CURRENTLY OWED BY: LUDWIG (#4) &nbsp;&bull;&nbsp; GAP 1.56</span></div>
   </div>
 
   <div class="sect">
